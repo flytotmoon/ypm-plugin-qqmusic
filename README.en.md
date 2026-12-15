@@ -1,44 +1,61 @@
-# QQ Music for YesPlayMusic
+<p align="center">
+  <img src="icon.png" width="112" alt="QQ Music for YesPlayMusic icon">
+</p>
 
-A QQ Music source plugin for YesPlayMusic 3.x. Sign in by scanning a QR code with mobile QQ or WeChat, or by pasting a browser cookie. Browse your playlists, liked songs and saved albums, search tracks / albums / artists / playlists, play full songs with lyrics, and sync likes back to QQ Music.
+# 🎧 QQ Music for YesPlayMusic
 
-> Unofficial plugin. Not affiliated with Tencent, QQ Music, WeChat, or the YesPlayMusic authors.
+![YesPlayMusic 3.0+](https://img.shields.io/badge/YesPlayMusic-3.0%2B-ff9ec4?style=flat-square)
+![Latest release](https://img.shields.io/github/v/release/flytotmoon/ypm-plugin-qqmusic?style=flat-square&color=ffd3a5&label=release)
+![License: MIT](https://img.shields.io/badge/license-MIT-a8dadc?style=flat-square)
+![Pure JavaScript](https://img.shields.io/badge/JavaScript-pure%20JS-ffe680?style=flat-square&logo=javascript&logoColor=black)
 
-GitHub repository: <https://github.com/flytotmoon/ypm-plugin-qqmusic>
+> Putting QQ Music into YesPlayMusic's little pocket ✨
 
-## Features
+Hi hi~ I'm a tiny QQ Music bridge for YesPlayMusic (๑•̀ㅂ•́)و✧  
+Scan a QR code with mobile QQ or WeChat, or paste a browser cookie. Then browse your playlists, liked songs and saved albums, search tracks / albums / artists / playlists, play full songs with lyrics, and sync likes back to QQ Music.
 
-- Sign-in by WeChat QR, mobile QQ QR, or a pasted browser cookie.
-- Session validation at startup and automatic renewal when a refresh token is issued.
-- Home: recently played (after sign-in), recommended playlists, new songs, new albums.
-- Discover: tabs for recommended playlists, new songs, new albums, charts (grouped, openable) and categories.
-- Search: tracks, albums, artists, playlists, plus suggestions and hot searches.
-- Library: liked songs, saved albums, created/saved playlists, album/artist/playlist pages, recently played.
-- Likes: toggling the like button writes back to QQ Music; views where the host queries likes (search results, album/artist/playlist pages, queue, now playing, etc.) show the server's like state.
-- Playback: standard / high / lossless, following the plugin setting or the quality the host requests, with automatic fallback. Preview clips are never treated as full songs.
-- LRC and translated lyrics.
-- Track context menu: open the song on the QQ Music website.
-- Interface languages: Simplified Chinese (source), English, Traditional Chinese.
+> 🍬 Small note: this is an unofficial plugin, not affiliated with Tencent, QQ Music, WeChat, or the YesPlayMusic authors. Please follow each service's terms of use.
 
-**Where like state appears**: the plugin exposes the server's like state through `isLiked`. YesPlayMusic shows hearts in the views where it calls that operation — currently search results, album/artist/playlist pages, the queue and now playing. Whether the host also queries likes for the Library → Songs tab, home cards and similar views is up to the host; there the heart may appear only after playing a track, opening a detail page or querying again. The plugin cannot change which host views call `isLiked`.
+GitHub repository: <https://github.com/flytotmoon/ypm-plugin-qqmusic>  
+🌏 [简体中文](README.md) · [English](README.en.md)
 
-## Limitations
+## ✨ What it can do
 
-- **Scanning with the QQ Music mobile app is not supported.** The app's QR login state is delivered over an MQTT long connection and requires a native helper process. This plugin is pure JavaScript/QuickJS and does not ship or request a native program. Use mobile QQ, WeChat, or a browser cookie. Accounts that only use phone-number/password login should use the cookie method.
-- **Apart from likes, the library is read-only.** Liking/unliking syncs to QQ Music; saving albums/playlists, creating/deleting/editing playlists and other write operations are not implemented.
-- Playlist pages load at most 300 tracks to protect the host's memory.
-- Comments, MVs, radio, similar songs and scrobbling are not implemented.
-- Closing the QR dialog does not immediately notify the plugin; the old attempt ends on its own or when you start a new sign-in.
-- A QR sign-in attempt waits up to about 9 minutes; expired QR codes refresh automatically.
-- Requires **YesPlayMusic 3.0.0 or newer** (written against the 3.1.0 plugin interface; the app installed here is 3.1.1).
+- 🔐 **Sign-in**: WeChat QR, mobile QQ QR, or a pasted browser cookie.
+- 🫧 **Session**: validation at startup and automatic renewal when a refresh token is issued.
+- 🏠 **Home**: recently played (after sign-in), recommended playlists, new songs, new albums.
+- 🧭 **Discover**: tabs for recommended playlists, new songs, new albums, charts (grouped, openable) and categories.
+- 🔎 **Search**: tracks, albums, artists, playlists, plus suggestions and hot searches.
+- 📚 **Library**: liked songs, saved albums, created/saved playlists, album/artist/playlist pages, recently played.
+- ❤️ **Likes**: toggling the like button writes back to QQ Music; views where the host queries likes show the server's like state.
+- 🎧 **Playback**: standard / high / lossless, following the plugin setting or the quality the host requests, with automatic fallback. Preview clips are never treated as full songs.
+- 📝 **Lyrics**: LRC and translated lyrics.
+- 🖱️ **Track context menu**: open the song on the QQ Music website.
+- 🌍 **Interface languages**: Simplified Chinese (source), English, Traditional Chinese.
 
-## Install
+> 🍓 **Where hearts show up**: the plugin exposes the server's like state through `isLiked`. YesPlayMusic shows hearts in the views where it calls that operation — currently search results, album/artist/playlist pages, the queue and now playing. Whether the host also queries likes for the Library → Songs tab, home cards and similar views is up to the host; there the heart may appear only after playing a track, opening a detail page or querying again. The plugin cannot change which host views call `isLiked`.
 
-### Install from GitHub
+## 🧸 Known little limitations
+
+A few things to know before we start~
+
+- 🙅 **Scanning with the QQ Music mobile app is not supported.** The app's QR login state is delivered over an MQTT long connection and requires a native helper process. This plugin is pure JavaScript/QuickJS and does not ship or request a native program. Use mobile QQ, WeChat, or a browser cookie. Accounts that only use phone-number/password login should use the cookie method.
+- ✍️ **Apart from likes, the library is read-only.** Liking/unliking syncs to QQ Music; saving albums/playlists, creating/deleting/editing playlists and other write operations are not implemented.
+- 🍃 Playlist pages load at most 300 tracks to protect the host's memory.
+- 🙈 Comments, MVs, radio, similar songs and scrobbling are not implemented.
+- 🪟 Closing the QR dialog does not immediately notify the plugin; the old attempt ends on its own or when you start a new sign-in.
+- ⏳ A QR sign-in attempt waits up to about 9 minutes; expired QR codes refresh automatically.
+- 🧩 Requires **YesPlayMusic 3.0.0 or newer** (written against the 3.1.0 plugin interface; the app used for testing is 3.1.1).
+
+## 🚀 Install
+
+You'll need YesPlayMusic 3.0.0 or newer first.
+
+### 🌐 Install from GitHub
 
 Paste <https://github.com/flytotmoon/ypm-plugin-qqmusic> into **Settings → Plugins → Install plugin**. YesPlayMusic installs the plugin from the latest Release (currently v0.2.1), or you can use the [latest Release](https://github.com/flytotmoon/ypm-plugin-qqmusic/releases/latest) source archive.
 
-### Install locally
+### 🗂️ Install locally
 
 1. Extract the ZIP if needed.
 2. In YesPlayMusic open **Settings → Plugins → Install plugin → Install from local folder…**.
@@ -48,15 +65,15 @@ Paste <https://github.com/flytotmoon/ypm-plugin-qqmusic> into **Settings → Plu
 
 You can also copy the folder to `~/Library/Application Support/YesPlayMusic/plugins/qqmusic/` on macOS, `%APPDATA%\YesPlayMusic\plugins\` on Windows, or `$XDG_DATA_HOME/YesPlayMusic/plugins/` on Linux, then restart YesPlayMusic.
 
-## Sign in
+## 🔐 Sign in
 
-### QR code
+### 📱 QR code
 
 1. Click the avatar → Sign in.
 2. The default QR is for WeChat. To use mobile QQ, choose **Settings → Plugins → QQ Music → Settings → QR sign-in method → Mobile QQ QR** first.
 3. Scan with the matching app and confirm on your phone. The QQ Music app cannot be used for this QR.
 
-### Cookie
+### 🍪 Cookie
 
 1. Sign in at <https://y.qq.com/> in a browser.
 2. Press F12 and copy the `Cookie` request header, or find the cookies for `y.qq.com` under Application → Cookies.
@@ -66,19 +83,23 @@ The cookie must contain `qqmusic_uin` (or `uin`) and `qqmusic_key` (or `qm_keyst
 
 Credentials are stored locally in `plugin-data/qqmusic/storage.json` and are only sent to QQ Music and the QQ/WeChat login hosts.
 
-## Permissions
+## 🌐 Permissions
 
-Network hosts: `u.y.qq.com` and `c.y.qq.com` (music and search APIs); `u6.y.qq.com` (signed and encrypted music writes for likes); `ssl.ptlogin2.qq.com`, `ssl.ptlogin2.graph.qq.com` and `graph.qq.com` (mobile QQ login); `open.weixin.qq.com`, `lp.open.weixin.qq.com` and `long.open.weixin.qq.com` (WeChat login); `xui.ptlogin2.qq.com`.
+It only talks to these hosts, no sneaky trips elsewhere~
+
+Network hosts declared in `plugin.json`: `u.y.qq.com` and `c.y.qq.com` (music and search APIs); `u6.y.qq.com` (signed and encrypted music writes for likes); `ssl.ptlogin2.qq.com`, `ssl.ptlogin2.graph.qq.com` and `graph.qq.com` (mobile QQ login); `open.weixin.qq.com`, `lp.open.weixin.qq.com` and `long.open.weixin.qq.com` (WeChat login); `xui.ptlogin2.qq.com`.
 
 No native programs, IPC channels or player permissions are requested. Audio and artwork are loaded by YesPlayMusic itself.
 
-## Settings
+## ⚙️ Settings
 
 - **QR sign-in method**: WeChat QR / Mobile QQ QR.
 - **Cookie (optional)**: browser cookie; takes priority when set.
 - **Audio quality**: follow player, standard 128k, high 320k, lossless.
 
-## Troubleshooting
+## 🩹 Troubleshooting
+
+Don't panic if something looks off~ check here first:
 
 - **No reaction after scanning**: make sure the selected method matches the app you scanned with.
 - **QR keeps expiring**: the plugin refreshes it automatically. Check that proxies or firewalls allow `ssl.ptlogin2.qq.com` and `open.weixin.qq.com`.
@@ -91,14 +112,18 @@ No native programs, IPC channels or player permissions are requested. Audio and 
 - **No hearts on some pages**: make sure you use 0.2.1 or newer, are signed in, and reloaded the plugin. YesPlayMusic only shows server like state where it calls `isLiked`; the Library → Songs tab and home cards may not query it until you play a track or open a detail page. Making every page show hearts requires a host change.
 - Diagnostics are available in the plugin's menu → Diagnostics log.
 
-## Development
+## 🛠️ Development
 
 Pure QuickJS-compatible JavaScript; no build step. Run YesPlayMusic from a terminal to see `console` output, or use the diagnostics log in the plugin menu. The plugin follows the YesPlayMusic [plugin guide](https://github.com/qier222/YesPlayMusic/blob/main/docs/plugins.md).
 
 The QR endpoints, QQ/WeChat OAuth steps and account validation were exercised with a simulated host and mocked login responses. The signed/encrypted like-write channel was verified with a mock server and against the real `u6.y.qq.com` endpoint using invalid credentials (which returned the expected authentication error code). A real-account QR authorization and a real like write were not completed in this environment; check the diagnostics log if something fails.
 
-## Credits and license
+## 💝 Credits and license
 
 MIT licensed; see `LICENSE`. Based on [lymzzyh/ypm-plugin-qqmusic](https://github.com/lymzzyh/ypm-plugin-qqmusic) and informed by [Linmord/ypm-plugin-lingaiyuelx](https://github.com/Linmord/ypm-plugin-lingaiyuelx). The QQ Music request signing algorithm comes from [Cosmosuperbaka/qqmusic-api-enhanced](https://github.com/Cosmosuperbaka/qqmusic-api-enhanced) (BakaGame) via the upstream plugin. The ag-1 encryption protocol comes from [jixunmoe/qmweb-sign](https://github.com/jixunmoe/qmweb-sign) (Jixun Wu). QR decoding uses [jsQR](https://github.com/cozmo/jsQR) (Apache-2.0) and [fflate](https://github.com/101arrowz/fflate) (MIT). Like-write behavior was cross-checked against public records in [Yyyangshenghao/simple-music](https://github.com/Yyyangshenghao/simple-music) and [SoundFieldLab/WaveForge](https://github.com/SoundFieldLab/WaveForge); no code from those projects is included. See `THIRD_PARTY_NOTICES.md`.
 
 QQ Music, QQ and WeChat names and marks belong to their owners.
+
+---
+
+✨ Happy listening! If this little plugin helps, a star would make it very happy~ 🐧
