@@ -16,6 +16,8 @@ Scan a QR code with mobile QQ or WeChat, or paste a browser cookie. Then browse 
 
 > 🍬 Small note: this is an unofficial plugin, not affiliated with Tencent, QQ Music, WeChat, or the YesPlayMusic authors. Please follow each service's terms of use.
 
+> 📚 Declaration: This plugin is for learning purposes only.
+
 GitHub repository: <https://github.com/flytotmoon/ypm-plugin-qqmusic>  
 🌏 [简体中文](README.md) · [English](README.en.md)
 

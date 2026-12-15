@@ -16,6 +16,8 @@
 
 > 🍬 小提醒：这是非官方插件，和腾讯、QQ 音乐、微信、YesPlayMusic 作者都没有关系；使用时也请遵守各家的服务条款哦。
 
+> 📚 申明：本插件仅供学习使用。
+
 GitHub 仓库：<https://github.com/flytotmoon/ypm-plugin-qqmusic>  
 🌏 [简体中文](README.md) · [English](README.en.md)
 
