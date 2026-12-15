@@ -1,0 +1,5 @@
+.DS_Store
+*.zip
+.github_pat
+.github-token
+node_modules/
