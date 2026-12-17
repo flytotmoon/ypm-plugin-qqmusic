@@ -128,8 +128,8 @@ async function fetchAlbumSongs(id) {
   const rows = [];
   for (let begin = 0; begin < ALBUM_MAX; begin += ALBUM_PAGE) {
     const params = /^\d+$/.test(id)
-      ? { albumId: numericId(id), begin, num: ALBUM_PAGE }
-      : { albumMid: id, begin, num: ALBUM_PAGE };
+      ? { albumId: numericId(id), begin, num: ALBUM_PAGE, order: 2 }
+      : { albumMid: id, begin, num: ALBUM_PAGE, order: 2 };
     const data = await cgi('music.musichallAlbum.AlbumSongList', 'GetAlbumSongList', params);
     const songs = model.list(data?.songList || data?.list);
     rows.push(...songs);

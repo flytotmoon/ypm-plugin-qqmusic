@@ -55,7 +55,7 @@ You'll need YesPlayMusic 3.0.0 or newer first.
 
 ### 🌐 Install from GitHub
 
-Paste <https://github.com/flytotmoon/ypm-plugin-qqmusic> into **Settings → Plugins → Install plugin**. YesPlayMusic installs the plugin from the latest Release (currently v0.2.1), or you can use the [latest Release](https://github.com/flytotmoon/ypm-plugin-qqmusic/releases/latest) source archive.
+Paste <https://github.com/flytotmoon/ypm-plugin-qqmusic> into **Settings → Plugins → Install plugin**. YesPlayMusic installs the plugin from the latest Release (currently v0.2.2), or you can use the [latest Release](https://github.com/flytotmoon/ypm-plugin-qqmusic/releases/latest) source archive.
 
 ### 🗂️ Install locally
 

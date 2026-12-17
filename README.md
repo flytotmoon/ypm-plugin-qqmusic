@@ -55,7 +55,7 @@ GitHub 仓库：<https://github.com/flytotmoon/ypm-plugin-qqmusic>
 
 ### 🌐 从 GitHub 安装
 
-在 **设置 → 插件 → 安装插件** 里粘贴仓库地址 <https://github.com/flytotmoon/ypm-plugin-qqmusic>，应用会安装最新 Release（当前 v0.2.1）里的插件；也可以使用 [最新 Release](https://github.com/flytotmoon/ypm-plugin-qqmusic/releases/latest) 的源码包。
+在 **设置 → 插件 → 安装插件** 里粘贴仓库地址 <https://github.com/flytotmoon/ypm-plugin-qqmusic>，应用会安装最新 Release（当前 v0.2.2）里的插件；也可以使用 [最新 Release](https://github.com/flytotmoon/ypm-plugin-qqmusic/releases/latest) 的源码包。
 
 ### 🗂️ 本地安装
 
